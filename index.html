@@ -7,7 +7,7 @@
     <title>Ava Hu — Data Reporter & Multimedia Journalist</title>
     <meta name="description"
         content="Award-winning bilingual reporter focusing on data reporting. Covers immigration, higher education and public records. Published by The Los Angeles Times, The Guardian, Houston Chronicle, AAPI Data, AsAm News and Initium Media.">
-    <link rel="stylesheet" href="style.css?v=20261209-datawrapper-width">
+    <link rel="stylesheet" href="style.css?v=20261209-lat-unified-cards">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%26%23x1F469%3B%26%23x200D%3B%26%23x1F4BB%3B%3C/text%3E%3C/svg%3E">
 </head>
@@ -94,9 +94,6 @@
                         target="_blank" class="project-item writing-card" data-chart-url="https://datawrapper.dwcdn.net/3ibTz/2/">
                         <div class="thumbnail-wrapper thumbnail-wrapper--chart">
                             <iframe class="thumbnail-chart" title="Interactive Datawrapper visualization preview" src="https://datawrapper.dwcdn.net/3ibTz/2/" loading="lazy" scrolling="no"></iframe>
-                            <button class="lightbox-trigger chart-preview-trigger" type="button" aria-label="Open interactive map">
-                                <span>View interactive chart <span aria-hidden="true">&#8599;</span></span>
-                            </button>
                         </div>
                         <div class="project-info">
                             <h3 class="project-title">Groceries, gas, rent. Why it’s so expensive to live in L.A.</h3>
@@ -108,9 +105,6 @@
                         target="_blank" class="project-item writing-card" data-chart-url="https://datawrapper.dwcdn.net/lnyLZ/7/">
                         <div class="thumbnail-wrapper thumbnail-wrapper--chart">
                             <iframe class="thumbnail-chart" title="Interactive Datawrapper visualization preview" src="https://datawrapper.dwcdn.net/lnyLZ/7/" loading="lazy" scrolling="no"></iframe>
-                            <button class="lightbox-trigger chart-preview-trigger" type="button" aria-label="Open interactive map">
-                                <span>View interactive chart <span aria-hidden="true">&#8599;</span></span>
-                            </button>
                         </div>
                         <div class="project-info">
                             <h3 class="project-title">Mayor Bass and challenger Raman each raise about $2.5 million in campaign funds</h3>
@@ -122,9 +116,6 @@
                         target="_blank" class="project-item writing-card" data-chart-url="https://datawrapper.dwcdn.net/UFbiR/6/">
                         <div class="thumbnail-wrapper thumbnail-wrapper--chart">
                             <iframe class="thumbnail-chart" title="Interactive Datawrapper visualization preview" src="https://datawrapper.dwcdn.net/UFbiR/6/" loading="lazy" scrolling="no"></iframe>
-                            <button class="lightbox-trigger chart-preview-trigger" type="button" aria-label="Open interactive map">
-                                <span>View interactive chart <span aria-hidden="true">&#8599;</span></span>
-                            </button>
                         </div>
                         <div class="project-info">
                             <h3 class="project-title">The California colleges where popular majors deliver top pay</h3>
@@ -1016,12 +1007,10 @@
             article.innerHTML = linkCard.innerHTML;
 
             const title = article.querySelector('.project-title');
-            const storyLink = document.createElement('a');
-            storyLink.href = article.dataset.storyUrl;
-            storyLink.target = '_blank';
-            storyLink.rel = 'noopener noreferrer';
-            storyLink.textContent = title.textContent.trim();
-            title.replaceChildren(storyLink);
+            title.textContent = title.textContent.trim();
+            article.setAttribute('role', 'button');
+            article.setAttribute('tabindex', '0');
+            article.setAttribute('aria-label', `View chart or image: ${title.textContent}`);
             linkCard.replaceWith(article);
         });
 
@@ -1072,18 +1061,21 @@
         }
 
         latCards.forEach((card, index) => {
-            const image = card.querySelector('.thumbnail-wrapper img');
             const title = card.querySelector('.project-title').textContent.trim();
-            const trigger = card.querySelector('.lightbox-trigger') || document.createElement('button');
-            if (image) {
-                trigger.type = 'button';
-                trigger.className = 'lightbox-trigger';
-                trigger.setAttribute('aria-label', `Enlarge image: ${title}`);
-                image.replaceWith(trigger);
-                trigger.appendChild(image);
-            }
-            trigger.addEventListener('click', () => {
+            const thumbnail = card.querySelector('.thumbnail-wrapper');
+            const hoverLabel = document.createElement('span');
+            hoverLabel.className = 'chart-hover-label';
+            hoverLabel.textContent = 'View chart';
+            thumbnail.appendChild(hoverLabel);
+
+            card.addEventListener('click', () => {
                 openLatLightbox(index);
+            });
+            card.addEventListener('keydown', event => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    openLatLightbox(index);
+                }
             });
         });
 

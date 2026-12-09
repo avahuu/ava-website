@@ -503,23 +503,11 @@ ul { list-style: none; }
   pointer-events: none;
 }
 
-.chart-preview-trigger {
+.chart-hover-label {
   position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: 100%;
-  padding: 0;
+  right: 12px;
+  bottom: 12px;
   color: #fff;
-  background: linear-gradient(180deg, transparent 45%, rgba(13, 16, 25, 0.62));
-  border: 0;
-  cursor: zoom-in;
-}
-
-.chart-preview-trigger span {
-  align-self: end;
-  margin-bottom: 12px;
   padding: 6px 12px;
   border-radius: 20px;
   background: rgba(26, 26, 46, 0.78);
@@ -527,10 +515,20 @@ ul { list-style: none; }
   font-weight: 600;
   opacity: 0;
   transition: opacity var(--transition);
+  pointer-events: none;
 }
 
-.project-item:hover .chart-preview-trigger span,
-.chart-preview-trigger:focus-visible span {
+#tab-latimes .project-item {
+  cursor: zoom-in;
+}
+
+#tab-latimes .project-item:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+#tab-latimes .project-item:hover .chart-hover-label,
+#tab-latimes .project-item:focus-visible .chart-hover-label {
   opacity: 1;
 }
 
@@ -668,25 +666,6 @@ ul { list-style: none; }
 }
 
 /* ---------- LA Times Image Lightbox ---------- */
-#tab-latimes .thumbnail-wrapper img {
-  cursor: zoom-in;
-}
-
-.lightbox-trigger {
-  display: block;
-  width: 100%;
-  height: 100%;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: zoom-in;
-}
-
-.lightbox-trigger:focus-visible {
-  outline: 3px solid var(--color-accent);
-  outline-offset: -3px;
-}
-
 .lightbox-open {
   overflow: hidden;
 }
