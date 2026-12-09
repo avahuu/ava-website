@@ -736,9 +736,10 @@ ul { list-style: none; }
 
 .lightbox-chart {
   display: block;
-  width: 100%;
-  height: min(68vh, 700px);
-  min-height: 360px;
+  width: min(78vw, 980px);
+  max-width: 100%;
+  height: min(62vh, 620px);
+  min-height: 320px;
   border: 0;
   background: #fff;
 }
@@ -870,8 +871,9 @@ ul { list-style: none; }
   }
 
   .lightbox-chart {
-    height: 62vh;
-    min-height: 300px;
+    width: calc(100vw - 32px);
+    height: 58vh;
+    min-height: 280px;
   }
 
   .lightbox-nav {
