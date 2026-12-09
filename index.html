@@ -7,7 +7,7 @@
     <title>Ava Hu — Data Reporter & Multimedia Journalist</title>
     <meta name="description"
         content="Award-winning bilingual reporter focusing on data reporting. Covers immigration, higher education and public records. Published by The Los Angeles Times, The Guardian, Houston Chronicle, AAPI Data, AsAm News and Initium Media.">
-    <link rel="stylesheet" href="style.css?v=20261209-lat-unified-cards">
+    <link rel="stylesheet" href="style.css?v=20261209-lat-share-links">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%26%23x1F469%3B%26%23x200D%3B%26%23x1F4BB%3B%3C/text%3E%3C/svg%3E">
 </head>
@@ -981,7 +981,10 @@
             <img class="lightbox-image" src="" alt="">
             <iframe class="lightbox-chart" title="Interactive Datawrapper map" loading="lazy" hidden></iframe>
             <figcaption class="lightbox-caption"></figcaption>
-            <a class="lightbox-story-link" href="" target="_blank" rel="noopener noreferrer">Read the full story <span aria-hidden="true">&#8599;</span></a>
+            <div class="lightbox-actions">
+                <a class="lightbox-story-link" href="" target="_blank" rel="noopener noreferrer">Read the full story <span aria-hidden="true">&#8599;</span></a>
+                <button class="lightbox-copy-link" type="button">Copy popup link</button>
+            </div>
         </figure>
         <button class="lightbox-nav lightbox-next" type="button" aria-label="Next image">&#10095;</button>
     </div>
@@ -1020,8 +1023,21 @@
         const lightboxChart = lightbox.querySelector('.lightbox-chart');
         const lightboxCaption = lightbox.querySelector('.lightbox-caption');
         const lightboxStoryLink = lightbox.querySelector('.lightbox-story-link');
+        const lightboxCopyLink = lightbox.querySelector('.lightbox-copy-link');
         let currentLatImage = 0;
         let previousFocus = null;
+
+        function popupHash(card) {
+            const storyPath = new URL(card.dataset.storyUrl).pathname;
+            const articleSlug = storyPath.split('/').filter(Boolean).pop();
+            return `#lat-${articleSlug}`;
+        }
+
+        function syncPopupUrl(card) {
+            const nextUrl = `${window.location.pathname}${window.location.search}${popupHash(card)}`;
+            window.history.replaceState(null, '', nextUrl);
+            lightboxCopyLink.textContent = 'Copy popup link';
+        }
 
         function showLatImage(index) {
             currentLatImage = (index + latCards.length) % latCards.length;
@@ -1044,6 +1060,7 @@
             }
             lightboxCaption.textContent = title;
             lightboxStoryLink.href = card.dataset.storyUrl;
+            syncPopupUrl(card);
         }
 
         function openLatLightbox(index) {
@@ -1057,6 +1074,9 @@
         function closeLatLightbox() {
             lightbox.hidden = true;
             document.body.classList.remove('lightbox-open');
+            if (window.location.hash.startsWith('#lat-')) {
+                window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+            }
             if (previousFocus) previousFocus.focus();
         }
 
@@ -1082,6 +1102,14 @@
         lightbox.querySelector('.lightbox-close').addEventListener('click', closeLatLightbox);
         lightbox.querySelector('.lightbox-prev').addEventListener('click', () => showLatImage(currentLatImage - 1));
         lightbox.querySelector('.lightbox-next').addEventListener('click', () => showLatImage(currentLatImage + 1));
+        lightboxCopyLink.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(window.location.href);
+                lightboxCopyLink.textContent = 'Link copied!';
+            } catch {
+                lightboxCopyLink.textContent = 'Copy URL from address bar';
+            }
+        });
         lightbox.addEventListener('click', event => {
             if (event.target === lightbox) closeLatLightbox();
         });
@@ -1091,6 +1119,9 @@
             if (event.key === 'ArrowLeft') showLatImage(currentLatImage - 1);
             if (event.key === 'ArrowRight') showLatImage(currentLatImage + 1);
         });
+
+        const popupCardIndex = latCards.findIndex(card => popupHash(card) === window.location.hash);
+        if (popupCardIndex !== -1) openLatLightbox(popupCardIndex);
     </script>
 
 </body>

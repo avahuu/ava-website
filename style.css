@@ -731,6 +731,13 @@ ul { list-style: none; }
   text-align: center;
 }
 
+.lightbox-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
 .lightbox-story-link {
   display: inline-flex;
   align-items: center;
@@ -747,6 +754,23 @@ ul { list-style: none; }
 .lightbox-story-link:hover {
   background: var(--color-accent-hover);
   transform: translateY(-1px);
+}
+
+.lightbox-copy-link {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 24px;
+  padding: 9px 16px;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.lightbox-copy-link:hover {
+  background: rgba(255, 255, 255, 0.24);
 }
 
 .lightbox-close,
