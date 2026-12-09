@@ -185,6 +185,28 @@
                         </div>
                     </a>
 
+                    <a href="https://www.latimes.com/business/story/2026-09-20/property-insurance-california-fair-plan-wildfires-lara"
+                        target="_blank" class="project-item writing-card">
+                        <div class="thumbnail-wrapper">
+                            <img src="images/LAT/triplex.png" alt="California property insurance deserts">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">California’s property insurance deserts are spreading to low-risk fire areas</h3>
+                            <span class="article-date">Sep 20, 2026</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.latimes.com/business/story/2026-09-20/from-watts-to-la-wildfires-rise-of-californias-troubled-fair-plan"
+                        target="_blank" class="project-item writing-card">
+                        <div class="thumbnail-wrapper">
+                            <img src="images/LAT/hottest_market.png" alt="The rise of California’s troubled FAIR Plan">
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">From Watts to L.A. wildfires: The rise of California’s troubled FAIR Plan</h3>
+                            <span class="article-date">Sep 20, 2026</span>
+                        </div>
+                    </a>
+
                 </div>
 
             </div>
@@ -194,6 +216,19 @@
 
                 <div class="project-grid">
                     
+                    <!-- Reuters -->
+                    <a href="https://www.reuters.com/legal/government/democrats-seize-congress-sweeping-midterm-repudiation-trump-2026-11-04/"
+                        target="_blank" class="project-item writing-card">
+                        <div class="thumbnail-wrapper">
+                            <img src="images/data_viz/reuters.png" alt="Reuters midterm election data visualization">
+                        </div>
+                        <div class="project-info">
+                            <div class="project-tools"><span class="tool-tag">Reuters</span></div>
+                            <h3 class="project-title">Democrats seize Congress in sweeping midterm repudiation of Trump</h3>
+                            <span class="article-date">Nov 4, 2026</span>
+                        </div>
+                    </a>
+
                     <!-- AAPI Data -->
                     <a href="https://aapidata.com/blog/policy-whiplash-high-skilled-immigrants-and-international-students-in-the-second-trump-administration"
                         target="_blank" class="project-item writing-card">
@@ -906,6 +941,17 @@
 
     <footer class="footer">© 2025 Ava Hu</footer>
 
+    <div class="image-lightbox" id="lat-lightbox" role="dialog" aria-modal="true" aria-label="Enlarged LA Times graphic" hidden>
+        <button class="lightbox-close" type="button" aria-label="Close enlarged image">&times;</button>
+        <button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous image">&#10094;</button>
+        <figure class="lightbox-figure">
+            <img class="lightbox-image" src="" alt="">
+            <figcaption class="lightbox-caption"></figcaption>
+            <a class="lightbox-story-link" href="" target="_blank" rel="noopener noreferrer">Read the full story <span aria-hidden="true">&#8599;</span></a>
+        </figure>
+        <button class="lightbox-nav lightbox-next" type="button" aria-label="Next image">&#10095;</button>
+    </div>
+
     <!-- ========== Tab Switch Script ========== -->
     <script>
         document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -917,6 +963,83 @@
                 document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
                 document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
             });
+        });
+
+        document.querySelectorAll('#tab-latimes a.project-item').forEach(linkCard => {
+            const article = document.createElement('article');
+            article.className = linkCard.className;
+            article.dataset.storyUrl = linkCard.href;
+            article.innerHTML = linkCard.innerHTML;
+
+            const title = article.querySelector('.project-title');
+            const storyLink = document.createElement('a');
+            storyLink.href = article.dataset.storyUrl;
+            storyLink.target = '_blank';
+            storyLink.rel = 'noopener noreferrer';
+            storyLink.textContent = title.textContent.trim();
+            title.replaceChildren(storyLink);
+            linkCard.replaceWith(article);
+        });
+
+        const latCards = Array.from(document.querySelectorAll('#tab-latimes .project-item'));
+        const lightbox = document.getElementById('lat-lightbox');
+        const lightboxImage = lightbox.querySelector('.lightbox-image');
+        const lightboxCaption = lightbox.querySelector('.lightbox-caption');
+        const lightboxStoryLink = lightbox.querySelector('.lightbox-story-link');
+        let currentLatImage = 0;
+        let previousFocus = null;
+
+        function showLatImage(index) {
+            currentLatImage = (index + latCards.length) % latCards.length;
+            const card = latCards[currentLatImage];
+            const image = card.querySelector('.thumbnail-wrapper img');
+            const title = card.querySelector('.project-title').textContent.trim();
+
+            lightboxImage.src = image.src;
+            lightboxImage.alt = image.alt;
+            lightboxCaption.textContent = title;
+            lightboxStoryLink.href = card.dataset.storyUrl;
+        }
+
+        function openLatLightbox(index) {
+            previousFocus = document.activeElement;
+            showLatImage(index);
+            lightbox.hidden = false;
+            document.body.classList.add('lightbox-open');
+            lightbox.querySelector('.lightbox-close').focus();
+        }
+
+        function closeLatLightbox() {
+            lightbox.hidden = true;
+            document.body.classList.remove('lightbox-open');
+            if (previousFocus) previousFocus.focus();
+        }
+
+        latCards.forEach((card, index) => {
+            const image = card.querySelector('.thumbnail-wrapper img');
+            const title = card.querySelector('.project-title').textContent.trim();
+            const trigger = document.createElement('button');
+            trigger.type = 'button';
+            trigger.className = 'lightbox-trigger';
+            trigger.setAttribute('aria-label', `Enlarge image: ${title}`);
+            image.replaceWith(trigger);
+            trigger.appendChild(image);
+            trigger.addEventListener('click', () => {
+                openLatLightbox(index);
+            });
+        });
+
+        lightbox.querySelector('.lightbox-close').addEventListener('click', closeLatLightbox);
+        lightbox.querySelector('.lightbox-prev').addEventListener('click', () => showLatImage(currentLatImage - 1));
+        lightbox.querySelector('.lightbox-next').addEventListener('click', () => showLatImage(currentLatImage + 1));
+        lightbox.addEventListener('click', event => {
+            if (event.target === lightbox) closeLatLightbox();
+        });
+        document.addEventListener('keydown', event => {
+            if (lightbox.hidden) return;
+            if (event.key === 'Escape') closeLatLightbox();
+            if (event.key === 'ArrowLeft') showLatImage(currentLatImage - 1);
+            if (event.key === 'ArrowRight') showLatImage(currentLatImage + 1);
         });
     </script>
 
