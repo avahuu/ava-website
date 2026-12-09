@@ -490,6 +490,50 @@ ul { list-style: none; }
   transition: transform 0.4s ease;
 }
 
+.thumbnail-wrapper--chart {
+  background: #fff;
+}
+
+.thumbnail-chart {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: none;
+}
+
+.chart-preview-trigger {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  color: #fff;
+  background: linear-gradient(180deg, transparent 45%, rgba(13, 16, 25, 0.62));
+  border: 0;
+  cursor: zoom-in;
+}
+
+.chart-preview-trigger span {
+  align-self: end;
+  margin-bottom: 12px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: rgba(26, 26, 46, 0.78);
+  font-size: 0.72rem;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.project-item:hover .chart-preview-trigger span,
+.chart-preview-trigger:focus-visible span {
+  opacity: 1;
+}
+
 .project-item:hover .thumbnail-wrapper img {
   transform: scale(1.03);
 }
@@ -685,6 +729,20 @@ ul { list-style: none; }
   box-shadow: 0 16px 60px rgba(0, 0, 0, 0.35);
 }
 
+.lightbox-image[hidden],
+.lightbox-chart[hidden] {
+  display: none;
+}
+
+.lightbox-chart {
+  display: block;
+  width: 100%;
+  height: min(68vh, 700px);
+  min-height: 360px;
+  border: 0;
+  background: #fff;
+}
+
 .lightbox-caption {
   color: #fff;
   font-size: 0.95rem;
@@ -809,6 +867,11 @@ ul { list-style: none; }
 
   .lightbox-image {
     max-height: calc(100vh - 190px);
+  }
+
+  .lightbox-chart {
+    height: 62vh;
+    min-height: 300px;
   }
 
   .lightbox-nav {
